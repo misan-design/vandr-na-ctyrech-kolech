@@ -92,6 +92,7 @@ header.top{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;backgroun
 nav.main{display:flex;gap:4px;margin-left:auto}
 nav.main a{text-decoration:none;color:var(--fg);font-family:var(--f-display);font-weight:600;font-size:1.12rem;text-transform:uppercase;letter-spacing:.04em;padding:8px 10px;border-radius:6px}
 nav.main a:hover{background:var(--surface-2)}
+@media (min-width:861px) and (max-width:1120px){nav.main{gap:0}nav.main a{white-space:nowrap;font-size:1rem;padding:8px 6px;letter-spacing:.02em}}
 nav.main a[aria-current="page"]{color:var(--forest);box-shadow:inset 0 -3px 0 var(--ochre)}
 .lang{display:flex;border:1px solid var(--line);border-radius:6px;overflow:hidden;flex:none}
 .lang button{border:0;background:transparent;color:var(--muted);font:600 .85rem/1 var(--f-body);padding:8px 8px;cursor:pointer}
@@ -405,6 +406,15 @@ footer .wm span{font-size:.6em}
 .priv{max-width:780px}
 .priv .vh3{margin-top:28px}
 .priv p{margin:8px 0 0}
+.gift-top{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,48px);align-items:center}
+.gift-top .vh1{margin:6px 0 12px}
+.gift-img{margin:0}.gift-img img{width:100%;height:auto;display:block;border-radius:var(--r);box-shadow:var(--shadow)}
+.gift-price{display:grid;gap:4px;margin:18px 0}
+.gift-price b{font-family:var(--f-display);font-size:clamp(1.8rem,4vw,2.3rem);font-weight:800;color:var(--ochre-ink);line-height:1.1}
+.gift-price span{color:var(--muted)}
+.gift-notes{margin:0;padding-left:1.2em;display:grid;gap:6px}
+.gift-total{font-weight:700;margin:0}
+@media (max-width:760px){.gift-top{grid-template-columns:1fr}}
 footer .foot-meta a{color:inherit}
 .foot-brand-wrap>*{min-width:0}
 @media (max-width:400px){.foot-emblem{width:72px;height:72px}.foot-brand-wrap{gap:12px}footer .wm{white-space:normal;flex-wrap:wrap;row-gap:2px}}
@@ -822,6 +832,8 @@ const DESTS = [
 const SITE = "https://vandrnactyrech.cz";
 const BASE = {cs:"/", en:"/en/", sk:"/sk/", de:"/de/"};
 const PRIV_SLUG = {cs:"ochrana-osobnich-udaju", en:"privacy", sk:"ochrana-osobnych-udajov", de:"datenschutz"};
+const GIFT_SLUG = {cs:"darkovy-poukaz", en:"gift-voucher", sk:"darcekovy-poukaz", de:"gutschein"};
+const GIFT_PRICE = 2290;
 const OG_LOCALE = {cs:"cs_CZ", en:"en_GB", sk:"sk_SK", de:"de_DE"};
 function pathInfo(){
   const p=location.pathname.replace(/index\.html$/,"");
@@ -832,6 +844,7 @@ function U(page, opt, l){
   l=l||lang; opt=opt||{}; const b=BASE[l];
   if(page==="vehicle"){ const v=opt.v||VEHICLES.find(x=>x.id===opt.vid)||VEHICLES[0]; return b+v.slug+"/"+(opt.section?"#"+opt.section:""); }
   if(page==="privacy") return b+PRIV_SLUG[l]+"/";
+  if(page==="gift") return b+GIFT_SLUG[l]+"/";
   if(page==="admin") return "/#admin";
   return b+(opt.section&&opt.section!=="uvod"?"#"+opt.section:"");
 }
@@ -909,6 +922,42 @@ function extrasChecks(vid){ const v=VEHICLES.find(x=>x.id===vid)||VEHICLES[0]; c
    Old hashes: #vuz → #vozy, #faq → first vehicle FAQ */
 const HOME_SECTIONS = ["uvod","vozy","proc","jak-to-funguje","kam","kontakt"];
 const PRIVACY = {"cs": {"title": "Ochrana osobních údajů", "updated": "Platné od 10. 11. 2026", "sec": [["Kdo vaše údaje zpracovává", "Michael Tomíček, provozovatel půjčovny VANDR na čtyřech kolech (Ostrava). Kontakt: tomicekmichael@gmail.com, +420 605 267 664."], ["Jaké údaje zpracováváme", "Údaje, které vyplníte v poptávkovém formuláři: jméno, e-mail, telefon, termín, počet osob, vybraný vůz a doplňky a vaši zprávu."], ["Proč je zpracováváme", "Abychom mohli odpovědět na vaši poptávku a domluvit pronájem. Jde o jednání o smlouvě na vaši žádost (čl. 6 odst. 1 písm. b GDPR)."], ["Komu údaje předáváme", "Poptávka se uloží u poskytovatele hostingu tohoto webu Netlify, Inc. (USA) a přijde nám e-mailem (Seznam.cz, Gmail). Předávání do USA probíhá na základě záruk podle GDPR, které tito poskytovatelé nabízejí. Údaje nikomu neprodáváme a nepoužíváme je k reklamě."], ["Jak dlouho je uchováváme", "Nejdéle 12 měsíců od poslední komunikace. Pokud dojde k pronájmu, uchováváme údaje po dobu, kterou nám ukládají zákony (např. účetní předpisy)."], ["Cookies a měření", "Web nepoužívá sledovací cookies ani analytické nástroje. Váš prohlížeč si pamatuje jen zvolený jazyk. Písma webu se zatím načítají ze služby Google Fonts – váš prohlížeč při tom společnosti Google sdělí svou IP adresu."], ["Vaše práva", "Máte právo na přístup ke svým údajům, jejich opravu nebo výmaz, omezení zpracování a právo vznést námitku. Stačí nám napsat. Můžete také podat stížnost u Úřadu pro ochranu osobních údajů (uoou.gov.cz)."]]}, "en": {"title": "Privacy policy", "updated": "Effective from 10 November 2026", "sec": [["Who processes your data", "Michael Tomíček, operator of the VANDR na čtyřech kolech campervan rental (Ostrava). Contact: tomicekmichael@gmail.com, +420 605 267 664."], ["What data we process", "The details you enter in the enquiry form: name, e-mail, phone, dates, number of people, the chosen vehicle and extras, and your message."], ["Why we process it", "To reply to your enquiry and arrange the rental. This is pre-contractual processing at your request (Art. 6(1)(b) GDPR)."], ["Who we share it with", "Your enquiry is stored by this website's hosting provider Netlify, Inc. (USA) and sent to us by e-mail (Seznam.cz, Gmail). Transfers to the USA rely on the GDPR safeguards these providers offer. We never sell your data or use it for advertising."], ["How long we keep it", "For no longer than 12 months after our last contact. If you rent a vehicle, we keep the data for as long as the law requires (e.g. accounting rules)."], ["Cookies and analytics", "This website uses no tracking cookies or analytics tools. Your browser only remembers your chosen language. For now, the website's fonts are loaded from Google Fonts, which means your browser shares its IP address with Google."], ["Your rights", "You have the right to access, correct or delete your data, to restrict its processing and to object. Just write to us. You can also lodge a complaint with the Czech Office for Personal Data Protection (uoou.gov.cz)."]]}, "sk": {"title": "Ochrana osobných údajov", "updated": "Platné od 10. 11. 2026", "sec": [["Kto spracúva vaše údaje", "Michael Tomíček, prevádzkovateľ požičovne VANDR na čtyřech kolech (Ostrava). Kontakt: tomicekmichael@gmail.com, +420 605 267 664."], ["Aké údaje spracúvame", "Údaje, ktoré vyplníte v dopytovom formulári: meno, e-mail, telefón, termín, počet osôb, vybrané vozidlo a doplnky a vašu správu."], ["Prečo ich spracúvame", "Aby sme mohli odpovedať na váš dopyt a dohodnúť prenájom. Ide o rokovanie o zmluve na vašu žiadosť (čl. 6 ods. 1 písm. b GDPR)."], ["Komu údaje odovzdávame", "Dopyt sa uloží u poskytovateľa hostingu tohto webu Netlify, Inc. (USA) a príde nám e-mailom (Seznam.cz, Gmail). Prenos do USA prebieha na základe záruk podľa GDPR, ktoré títo poskytovatelia ponúkajú. Údaje nikomu nepredávame a nepoužívame ich na reklamu."], ["Ako dlho ich uchovávame", "Najdlhšie 12 mesiacov od poslednej komunikácie. Ak dôjde k prenájmu, uchovávame údaje po dobu, ktorú nám ukladajú zákony (napr. účtovné predpisy)."], ["Cookies a meranie", "Web nepoužíva sledovacie cookies ani analytické nástroje. Váš prehliadač si pamätá iba zvolený jazyk. Písma webu sa zatiaľ načítavajú zo služby Google Fonts – váš prehliadač pritom spoločnosti Google oznámi svoju IP adresu."], ["Vaše práva", "Máte právo na prístup k svojim údajom, ich opravu alebo vymazanie, obmedzenie spracúvania a právo namietať. Stačí nám napísať. Môžete tiež podať sťažnosť na českom Úrade pre ochranu osobných údajov (uoou.gov.cz)."]]}, "de": {"title": "Datenschutzerklärung", "updated": "Gültig ab 10.11.2026", "sec": [["Wer Ihre Daten verarbeitet", "Michael Tomíček, Betreiber der Wohnmobilvermietung VANDR na čtyřech kolech (Ostrava). Kontakt: tomicekmichael@gmail.com, +420 605 267 664."], ["Welche Daten wir verarbeiten", "Die Angaben aus dem Anfrageformular: Name, E-Mail, Telefon, Reisezeitraum, Personenzahl, gewähltes Fahrzeug und Extras sowie Ihre Nachricht."], ["Warum wir sie verarbeiten", "Um Ihre Anfrage zu beantworten und die Miete zu vereinbaren. Es handelt sich um vorvertragliche Maßnahmen auf Ihre Anfrage (Art. 6 Abs. 1 lit. b DSGVO)."], ["An wen wir Daten weitergeben", "Ihre Anfrage wird beim Hosting-Anbieter dieser Website, Netlify, Inc. (USA), gespeichert und uns per E-Mail zugestellt (Seznam.cz, Gmail). Die Übermittlung in die USA erfolgt auf Grundlage der Garantien nach DSGVO, die diese Anbieter bereitstellen. Wir verkaufen Ihre Daten nicht und nutzen sie nicht für Werbung."], ["Wie lange wir sie speichern", "Höchstens 12 Monate nach dem letzten Kontakt. Kommt eine Miete zustande, speichern wir die Daten so lange, wie es gesetzlich vorgeschrieben ist (z. B. Buchhaltungsvorschriften)."], ["Cookies und Analyse", "Diese Website verwendet keine Tracking-Cookies und keine Analysetools. Ihr Browser speichert nur die gewählte Sprache. Die Schriften der Website werden derzeit über Google Fonts geladen – dabei übermittelt Ihr Browser seine IP-Adresse an Google."], ["Ihre Rechte", "Sie haben das Recht auf Auskunft, Berichtigung oder Löschung Ihrer Daten, auf Einschränkung der Verarbeitung und auf Widerspruch. Schreiben Sie uns einfach. Sie können sich außerdem bei der tschechischen Datenschutzbehörde beschweren (uoou.gov.cz)."]]}};
+const GIFT = {
+ cs:{nav:"Dárkový poukaz", eyebrow:"Dárkový poukaz", title:"Noci na vandru", seo_title:"Dárkový poukaz na obytnou dodávku | VANDR", desc:"Dárkový poukaz na pronájem obytné dodávky Ford Transit v Ostravě. 2 290 Kč za noc, úklid v ceně. Termín si obdarovaný vybere sám.",
+  lead:"Darujte zážitek místo věci. Poukaz na pronájem obytné dodávky Ford Transit s vyzvednutím v Ostravě-Porubě. Termín si obdarovaný vybere sám podle volných dnů na webu.",
+  per:"Kč za noc", price_note:"Úklid v ceně · minimálně 2 noci · platí i v hlavní sezóně", img_alt:"Ukázka dárkového poukazu VANDR – Noci na vandru",
+  how:"Jak to funguje", s:[["Objednejte","Vyplňte formulář níže: na kolik nocí poukaz chcete a pro koho."],["Zaplaťte","Pošleme vám údaje k platbě převodem."],["Darujte","Po zaplacení vám do 24 hodin pošleme poukaz v PDF, připravený k tisku."]],
+  good:"Co je dobré vědět", notes:["Poukaz platí 12 měsíců od vystavení.","Obdarovaný si vybere volný termín na webu a v poptávce uvede číslo poukazu.","Kauce a podmínky pronájmu platí jako u běžné rezervace.","Poukaz nelze vyměnit za hotovost."],
+  form_title:"Objednat poukaz", msg:"Zpráva (nepovinné)", nights:"Počet nocí", for_whom:"Pro koho (jméno na poukaz, nepovinné)", total:"Celkem", submit:"Objednat poukaz", sending:"Odesílám objednávku…",
+  ok:"Děkujeme, objednávku jsme přijali. Pošleme vám údaje k platbě.", err_req:"Vyplňte jméno a aspoň jeden kontakt (e-mail nebo telefon).",
+  m_hello:"Dobrý den, mám zájem o dárkový poukaz", m_nights:"Počet nocí", m_for:"Pro", m_total:"Cena", subject:"Objednávka dárkového poukazu"},
+ en:{nav:"Gift voucher", eyebrow:"Gift voucher", title:"Nights on the road", seo_title:"Campervan gift voucher | VANDR", desc:"Gift voucher for a Ford Transit campervan rental in Ostrava, Czech Republic. CZK 2,290 per night, cleaning included. The recipient picks the dates.",
+  lead:"Give an experience instead of a thing. A voucher for renting our Ford Transit campervan, picked up in Ostrava-Poruba. The recipient chooses the dates from the free days on our website.",
+  per:"CZK per night", price_note:"Cleaning included · minimum 2 nights · valid in high season too", img_alt:"Sample of the VANDR gift voucher",
+  how:"How it works", s:[["Order","Fill in the form below: how many nights and who the voucher is for."],["Pay","We'll send you the details for a bank transfer."],["Give","Within 24 hours of payment we'll send you the voucher as a print-ready PDF."]],
+  good:"Good to know", notes:["The voucher is valid for 12 months from the date of issue.","The recipient picks free dates on our website and enters the voucher number in the enquiry.","The deposit and rental terms are the same as for a regular booking.","The voucher cannot be exchanged for cash."],
+  form_title:"Order a voucher", msg:"Message (optional)", nights:"Number of nights", for_whom:"Who is it for (name on the voucher, optional)", total:"Total", submit:"Order voucher", sending:"Sending your order…",
+  ok:"Thank you, we've received your order. We'll send you the payment details.", err_req:"Please enter your name and at least one contact (e-mail or phone).",
+  m_hello:"Hello, I'd like to order a gift voucher", m_nights:"Nights", m_for:"For", m_total:"Price", subject:"Gift voucher order"},
+ sk:{nav:"Darčekový poukaz", eyebrow:"Darčekový poukaz", title:"Noci na vandri", seo_title:"Darčekový poukaz na obytnú dodávku | VANDR", desc:"Darčekový poukaz na prenájom obytnej dodávky Ford Transit v Ostrave. 2 290 Kč za noc, upratovanie v cene. Termín si obdarovaný vyberie sám.",
+  lead:"Darujte zážitok namiesto veci. Poukaz na prenájom obytnej dodávky Ford Transit s prevzatím v Ostrave-Porube. Termín si obdarovaný vyberie sám podľa voľných dní na webe.",
+  per:"Kč za noc", price_note:"Upratovanie v cene · minimálne 2 noci · platí aj v hlavnej sezóne", img_alt:"Ukážka darčekového poukazu VANDR",
+  how:"Ako to funguje", s:[["Objednajte","Vyplňte formulár nižšie: na koľko nocí poukaz chcete a pre koho."],["Zaplaťte","Pošleme vám údaje na platbu prevodom."],["Darujte","Po zaplatení vám do 24 hodín pošleme poukaz v PDF, pripravený na tlač."]],
+  good:"Čo je dobré vedieť", notes:["Poukaz platí 12 mesiacov od vystavenia.","Obdarovaný si vyberie voľný termín na webe a v dopyte uvedie číslo poukazu.","Kaucia a podmienky prenájmu platia ako pri bežnej rezervácii.","Poukaz nemožno vymeniť za hotovosť."],
+  form_title:"Objednať poukaz", msg:"Správa (nepovinné)", nights:"Počet nocí", for_whom:"Pre koho (meno na poukaz, nepovinné)", total:"Spolu", submit:"Objednať poukaz", sending:"Odosielam objednávku…",
+  ok:"Ďakujeme, objednávku sme prijali. Pošleme vám údaje na platbu.", err_req:"Vyplňte meno a aspoň jeden kontakt (e-mail alebo telefón).",
+  m_hello:"Dobrý deň, mám záujem o darčekový poukaz", m_nights:"Počet nocí", m_for:"Pre", m_total:"Cena", subject:"Objednávka darčekového poukazu"},
+ de:{nav:"Gutschein", eyebrow:"Geschenkgutschein", title:"Nächte unterwegs", seo_title:"Gutschein für einen Campervan | VANDR", desc:"Geschenkgutschein für die Miete eines Ford Transit Campervans in Ostrava (Tschechien). 2.290 CZK pro Nacht, Endreinigung inklusive. Den Termin wählt der Beschenkte selbst.",
+  lead:"Schenken Sie ein Erlebnis statt eines Gegenstands. Ein Gutschein für die Miete unseres Ford Transit Campervans mit Abholung in Ostrava-Poruba. Den Termin wählt der Beschenkte selbst aus den freien Tagen auf unserer Website.",
+  per:"CZK pro Nacht", price_note:"Endreinigung inklusive · mindestens 2 Nächte · gilt auch in der Hauptsaison", img_alt:"Muster des VANDR-Geschenkgutscheins",
+  how:"So funktioniert's", s:[["Bestellen","Füllen Sie das Formular unten aus: wie viele Nächte und für wen."],["Bezahlen","Wir senden Ihnen die Daten für die Überweisung."],["Schenken","Innerhalb von 24 Stunden nach Zahlungseingang erhalten Sie den Gutschein als druckfertiges PDF."]],
+  good:"Gut zu wissen", notes:["Der Gutschein ist 12 Monate ab Ausstellung gültig.","Der Beschenkte wählt einen freien Termin auf unserer Website und gibt in der Anfrage die Gutscheinnummer an.","Kaution und Mietbedingungen gelten wie bei einer normalen Buchung.","Der Gutschein kann nicht bar ausgezahlt werden."],
+  form_title:"Gutschein bestellen", msg:"Nachricht (optional)", nights:"Anzahl der Nächte", for_whom:"Für wen (Name auf dem Gutschein, optional)", total:"Gesamt", submit:"Gutschein bestellen", sending:"Bestellung wird gesendet…",
+  ok:"Vielen Dank, wir haben Ihre Bestellung erhalten. Wir senden Ihnen die Zahlungsdaten.", err_req:"Bitte geben Sie Ihren Namen und mindestens einen Kontakt (E-Mail oder Telefon) an.",
+  m_hello:"Guten Tag, ich möchte einen Geschenkgutschein bestellen", m_nights:"Nächte", m_for:"Für", m_total:"Preis", subject:"Bestellung Geschenkgutschein"}
+};
+const G = k => (GIFT[lang]||GIFT.cs)[k];
+const giftMoney = n => { const s=String(n).replace(/\B(?=(\d{3})+(?!\d))/g, lang==="en"?",":lang==="de"?".":" "); return lang==="en"||lang==="de" ? "CZK "+s : s+" Kč"; };
 const ROUTES = [["uvod","nav_home"],["vozy","nav_van"],["jak-to-funguje","nav_how"],["kontakt","nav_contact"]];
 function parseRoute(){
   const {rest}=pathInfo(); const h=(location.hash||"").replace(/^#\/?/,"");
@@ -916,6 +965,7 @@ function parseRoute(){
     const v=VEHICLES.find(x=>x.slug===rest);
     if(v) return {page:"vehicle", v, section: h||null};
     if(Object.values(PRIV_SLUG).includes(rest)) return {page:"privacy"};
+    if(Object.values(GIFT_SLUG).includes(rest)) return {page:"gift"};
     return {page:"home", section:"uvod"};
   }
   if(h==="admin") return {page:"admin"};
@@ -949,8 +999,8 @@ function headTag(tag, key, val, attrs){
 }
 function seo(rt){
   const P=PRIVACY[lang]||PRIVACY.cs;
-  const title = rt.page==="vehicle" ? t("title_van") : rt.page==="privacy" ? P.title+" | "+BRAND : t("title_home");
-  const desc = rt.page==="vehicle" ? t("desc_van") : rt.page==="privacy" ? t("desc_priv") : t("meta_desc");
+  const title = rt.page==="vehicle" ? t("title_van") : rt.page==="privacy" ? P.title+" | "+BRAND : rt.page==="gift" ? G("seo_title") : t("title_home");
+  const desc = rt.page==="vehicle" ? t("desc_van") : rt.page==="privacy" ? t("desc_priv") : rt.page==="gift" ? G("desc") : t("meta_desc");
   const pg = rt.page==="admin" ? "home" : rt.page;
   const url = l => SITE+U(pg,{v:rt.v},l);
   document.title=title;
@@ -992,14 +1042,15 @@ function renderChrome(rt){
   $("#mainNav").setAttribute("aria-label", t("nav_label"));
   $("#lang").setAttribute("aria-label", t("lang_label"));
   $("#lbClose").textContent = t("close"); $("#lbPrev").setAttribute("aria-label",t("gal_prev")); $("#lbNext").setAttribute("aria-label",t("gal_next"));
-  const active = rt.page==="vehicle" ? "vozy" : (rt.section||"uvod");
-  $("#mainNav").innerHTML = ROUTES.map(([id,k])=>'<a href="'+U("home",{section:id})+'"'+(active===id?' aria-current="page"':'')+'>'+esc(t(k))+'</a>').join("");
+  const active = rt.page==="vehicle" ? "vozy" : rt.page==="gift" ? "" : (rt.section||"uvod");
+  $("#mainNav").innerHTML = ROUTES.map(([id,k])=>'<a href="'+U("home",{section:id})+'"'+(active===id?' aria-current="page"':'')+'>'+esc(t(k))+'</a>').join("")+
+    '<a href="'+U("gift")+'"'+(rt.page==="gift"?' aria-current="page"':'')+'>'+esc(G("nav"))+'</a>';
   const lb = LANGS.map(l=>'<a class="lang-a" data-l="'+l+'" lang="'+l+'" hreflang="'+l+'" href="'+U(rt.page==="admin"?"home":rt.page,{v:rt.v},l)+'" aria-current="'+(l===lang?"true":"false")+'">'+l.toUpperCase()+'</a>').join("");
   $("#lang").innerHTML = lb;
   $("#mainNav").insertAdjacentHTML("beforeend",'<div class="lang lang-m" role="group" aria-label="'+esc(t("lang_label"))+'">'+lb+'</div>');
   $("#foot").innerHTML = '<div class="foot-brand-wrap"><svg class="foot-emblem" viewBox="'+EMBLEM_VB+'" role="img" aria-label="'+esc(BRAND)+'">'+EMBLEM_SVG+'</svg><div><div class="foot-brand"><span class="wm">'+wordmark()+'</span></div><div class="foot-sub">'+esc(t("brand_sub"))+'</div></div></div>'+
     '<div class="foot-contacts">'+contactLinks("foot-link")+'</div>'+
-    '<div class="foot-meta">© '+new Date().getFullYear()+' '+esc(BRAND)+' · '+esc(t("c_area"))+' · <a href="'+U("privacy")+'">'+esc(t("foot_privacy"))+'</a>'+(canEdit?' · <a href="/#admin">'+esc(t("foot_admin"))+'</a>':'')+'</div>';
+    '<div class="foot-meta">© '+new Date().getFullYear()+' '+esc(BRAND)+' · '+esc(t("c_area"))+' · <a href="'+U("gift")+'">'+esc(G("nav"))+'</a> · <a href="'+U("privacy")+'">'+esc(t("foot_privacy"))+'</a>'+(canEdit?' · <a href="/#admin">'+esc(t("foot_admin"))+'</a>':'')+'</div>';
 }
 $("#menuBtn").addEventListener("click", ()=>{ const n=$("#mainNav"); const o=!n.classList.contains("open"); n.classList.toggle("open",o); $("#menuBtn").setAttribute("aria-expanded",o); });
 
@@ -1112,6 +1163,67 @@ function pagePrivacy(){
     P.sec.map(x=>'<h2 class="vh3">'+esc(x[0])+'</h2><p>'+esc(x[1])+'</p>').join("")+'</div></section>';
 }
 
+function giftTotalText(n){ return G("total")+": "+giftMoney(n*GIFT_PRICE); }
+function pageGift(){
+  const nOpts=[2,3,4,5,6,7].map(n=>'<option value="'+n+'"'+(n===2?' selected':'')+'>'+n+'</option>').join("");
+  return '<section class="band vtop"><div class="wrap"><p class="crumb"><a href="'+U("home")+'">← '+esc(t("nav_home"))+'</a></p>'+
+    '<div class="gift-top"><div><div class="eyebrow">'+mark("red")+esc(G("eyebrow"))+'</div><h1 class="vh1">'+esc(G("title"))+'</h1><p class="lead">'+esc(G("lead"))+'</p>'+
+      '<p class="gift-price"><b>'+esc(giftMoney(GIFT_PRICE).replace(/\s?(Kč|CZK)\s?/,""))+' '+esc(G("per"))+'</b><span>'+esc(G("price_note"))+'</span></p>'+
+      '<div class="btns" style="margin-top:0"><a class="btn btn-primary" href="#objednat">'+esc(G("submit"))+'</a></div></div>'+
+      '<figure class="gift-img"><img src="/img/darkovy-poukaz-nahled.jpg" width="935" height="667" alt="'+esc(G("img_alt"))+'"></figure></div>'+
+    '<div class="vblock"><h2 class="vh2">'+esc(G("how"))+'</h2><ol class="steps">'+G("s").map(x=>'<li><b>'+esc(x[0])+'</b><p>'+esc(x[1])+'</p></li>').join("")+'</ol></div>'+
+    '<div class="vblock priv"><h2 class="vh2">'+esc(G("good"))+'</h2><ul class="gift-notes">'+G("notes").map(x=>'<li>'+esc(x)+'</li>').join("")+'</ul></div>'+
+  '</div></section>'+
+  '<section class="band alt" id="objednat"><div class="wrap"><div class="sec-head"><div class="eyebrow">'+mark("red")+esc(G("eyebrow"))+'</div><h2>'+esc(G("form_title"))+'</h2></div>'+
+    '<div class="cgrid"><div style="display:grid;gap:18px;min-width:0"><form class="inq" id="gift" novalidate>'+
+    '<label class="f">'+esc(t("f_name"))+'<input id="g-name" autocomplete="name" required></label>'+
+    '<div class="row2"><label class="f">'+esc(t("f_email"))+'<input id="g-email" type="email" autocomplete="email"></label><label class="f">'+esc(t("f_phone"))+'<input id="g-phone" type="tel" autocomplete="tel"></label></div>'+
+    '<div class="row2"><label class="f">'+esc(G("nights"))+'<select id="g-nights">'+nOpts+'</select></label><label class="f">'+esc(G("for_whom"))+'<input id="g-for" autocomplete="off"></label></div>'+
+    '<p class="gift-total" id="g-total" aria-live="polite">'+esc(giftTotalText(2))+'</p>'+
+    '<label class="f">'+esc(G("msg"))+'<textarea id="g-msg"></textarea></label>'+
+    '<p class="err-msg" id="g-err" role="alert" hidden></p>'+
+    '<p class="hp" aria-hidden="true"><label>bot<input id="g-bot" name="bot-field" tabindex="-1" autocomplete="off"></label></p>'+
+    '<div><button class="btn btn-primary" type="submit">'+esc(G("submit"))+'</button></div>'+
+    '<p class="fine consent">'+esc(t("f_consent"))+' <a href="'+U("privacy")+'">'+esc(t("f_consent_link"))+'</a>.</p></form>'+
+    '<div class="handoff" id="g-handoff" role="status" aria-live="polite" tabindex="-1" hidden></div></div>'+
+    '<aside class="ccards">'+
+      '<div class="ccard"><span class="k">'+esc(t("c_phone"))+'</span><a class="v" href="tel:'+CONTACT.tel+'">'+esc(CONTACT.phone)+'</a>'+
+        '<a class="ccard-sub" href="https://wa.me/'+CONTACT.whatsapp+'" target="_blank" rel="noopener">'+icon("wa")+'WhatsApp ↗</a></div>'+
+      '<div class="ccard"><span class="k">'+esc(t("c_email"))+'</span><a class="v" href="mailto:'+CONTACT.email+'">'+esc(CONTACT.email)+'</a></div>'+
+    '</aside></div></div></section>';
+}
+document.addEventListener("change", e=>{ if(e.target.id==="g-nights"){ const el=$("#g-total"); if(el) el.textContent=giftTotalText(+e.target.value); } });
+document.addEventListener("submit", async e=>{
+  if(e.target.id!=="gift") return; e.preventDefault();
+  const g=id=>$("#"+id).value.trim();
+  const name=g("g-name"), email=g("g-email"), phone=g("g-phone"), n=+g("g-nights"), forWhom=g("g-for"), msg=g("g-msg");
+  const err=$("#g-err"); err.hidden=true;
+  document.querySelectorAll("#gift [aria-invalid]").forEach(x=>x.removeAttribute("aria-invalid"));
+  const bad=id=>{ const x=$("#"+id); if(x){ x.setAttribute("aria-invalid","true"); x.focus(); } };
+  if(!name||(!email&&!phone)){ err.textContent=G("err_req"); err.hidden=false; bad(!name?"g-name":"g-email"); return; }
+  if(email && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)){ err.textContent=t("f_err_email"); err.hidden=false; bad("g-email"); return; }
+  if(phone && phone.replace(/\D/g,"").length<9){ err.textContent=t("f_err_phone"); err.hidden=false; bad("g-phone"); return; }
+  const me=MSG_LABELS[lang]||MSG_LABELS.cs;
+  const lines=[G("m_hello")+".", "", G("m_nights")+": "+n, G("m_total")+": "+giftMoney(n*GIFT_PRICE)];
+  if(forWhom) lines.push(G("m_for")+": "+forWhom);
+  lines.push(""); lines.push(me.name+": "+name); if(email) lines.push(me.email+": "+email); if(phone) lines.push(me.phone+": "+phone);
+  if(msg){ lines.push(""); lines.push(me.note+": "+msg); }
+  lines.push(""); lines.push(t("msg_thanks"));
+  const text=lines.join("\n"); const subject=G("subject")+" "+BRAND;
+  const fd=new URLSearchParams({"form-name":"poptavka","bot-field":($("#g-bot")||{}).value||"",jmeno:name,email:email,telefon:phone,odjezd:"",navrat:"",noci:String(n),osob:"",vuz:"Dárkový poukaz",doplnky:forWhom?("Pro: "+forWhom):"",zprava:msg,jazyk:lang,text_poptavky:text});
+  const btn=e.target.querySelector('button[type="submit"]'); if(btn){ btn.disabled=true; btn.textContent=G("sending"); }
+  let saved=false;
+  try{ const r=await fetch("/",{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:fd.toString()}); saved=r.ok; }catch(_){ saved=false; }
+  if(btn){ btn.disabled=false; btn.textContent=G("submit"); }
+  if(saved){ e.target.reset(); const tt=$("#g-total"); if(tt) tt.textContent=giftTotalText(2); }
+  const ho=$("#g-handoff");
+  ho.innerHTML=(saved?'<p class="sent-ok">'+icon("check")+'<span>'+esc(G("ok"))+'</span></p><b>'+esc(t("ho_ok_more"))+'</b>':'<b>'+esc(t("ho_title"))+'</b>')+'<pre id="hoText">'+esc(text)+'</pre>'+
+    '<div class="btns" style="margin-top:0"><a class="btn btn-solid" target="_blank" rel="noopener" href="https://wa.me/'+CONTACT.whatsapp+'?text='+encodeURIComponent(text)+'">'+icon("wa")+esc(t("ho_wa"))+'</a>'+
+    '<a class="btn btn-line" href="mailto:'+CONTACT.email+'?subject='+encodeURIComponent(subject)+'&body='+encodeURIComponent(text)+'">'+icon("mail")+esc(t("ho_mail"))+'</a>'+
+    '<button type="button" class="btn btn-line" data-copy>'+esc(t("ho_copy"))+'</button></div><p class="fine">'+esc(t("ho_note"))+'</p>';
+  ho.hidden=false; ho.scrollIntoView({block:"nearest"}); ho.focus({preventScroll:true});
+});
+
 function calHtml(vid, admin){
   if(!calMonth[vid]){ const d=today(); calMonth[vid]=new Date(d.getFullYear(),d.getMonth(),1); }
   const start=calMonth[vid]; const td=today(); const tdIso=iso(td);
@@ -1170,7 +1282,7 @@ function render(opts){
   renderChrome(rt);
   const key = rt.page==="vehicle" ? "v:"+rt.v.id : rt.page;
   const app=$("#app");
-  app.innerHTML = rt.page==="vehicle" ? vehicleDetail(rt.v) : rt.page==="admin" ? pageAdmin() : rt.page==="privacy" ? pagePrivacy() : pageHome();
+  app.innerHTML = rt.page==="vehicle" ? vehicleDetail(rt.v) : rt.page==="admin" ? pageAdmin() : rt.page==="privacy" ? pagePrivacy() : rt.page==="gift" ? pageGift() : pageHome();
   $("#mainNav").classList.remove("open"); $("#menuBtn").setAttribute("aria-expanded","false");
   const changedPage = key!==currentPage; currentPage=key;
   setupMbar();

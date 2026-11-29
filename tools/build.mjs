@@ -10,9 +10,10 @@ const app = fs.readFileSync(APP, 'utf8');
 const DOMAIN = 'https://vandrnactyrech.cz';
 const BASE = { cs: '/', en: '/en/', sk: '/sk/', de: '/de/' };
 const PRIV = JSON.parse(app.match(/const PRIV_SLUG = (\{[^}]+\})/)[1].replace(/(\w+):/g, '"$1":'));
+const GIFT = JSON.parse(app.match(/const GIFT_SLUG = (\{[^}]+\})/)[1].replace(/(\w+):/g, '"$1":'));
 const SLUGS = [...app.matchAll(/^\s*slug: "([^"]+)"/gm)].map(m => m[1]);
 const LANGS = Object.keys(BASE);
-const pages = [{ key: 'home', path: l => BASE[l] }, ...SLUGS.map(s => ({ key: 'v:' + s, path: l => BASE[l] + s + '/' })), { key: 'privacy', path: l => BASE[l] + PRIV[l] + '/' }];
+const pages = [{ key: 'home', path: l => BASE[l] }, ...SLUGS.map(s => ({ key: 'v:' + s, path: l => BASE[l] + s + '/' })), { key: 'gift', path: l => BASE[l] + GIFT[l] + '/' }, { key: 'privacy', path: l => BASE[l] + PRIV[l] + '/' }];
 const routes = new Set(); pages.forEach(p => LANGS.forEach(l => routes.add(p.path(l))));
 const types = { '.html': 'text/html; charset=utf-8', '.json': 'application/json', '.jpg': 'image/jpeg', '.png': 'image/png', '.webmanifest': 'application/manifest+json' };
 const srv = http.createServer((q, s) => {

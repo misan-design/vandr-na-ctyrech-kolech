@@ -54,7 +54,7 @@ Pracovní seznam úkolů pro web **vandrnactyrech.cz**. Procházíme ho postupn�
 - [ ] B12 🤖 P1 – Z bodů B01–B11 udělat stránku „Ceník a podmínky“ ve 4 jazycích + aktualizovat časté dotazy („Kolik pronájem stojí?“, „Můžu vzít psa?“, „Můžu do zahraničí?“). **10. 11. 2026: body B01–B11 poslány taťkovi e-mailem (j.tomicek@seznam.cz), čeká se na odpověď.**
 - [ ] B13 🤖 P2 – Kalkulačka ceny u kalendáře (noci × cena + doplňky, zobrazit kauci).
 - [ ] B14 🙋 P3 – Slevy: delší pronájem (7+ nocí), mimosezóna, opakovaný zákazník, studenti VŠB.
-- [~] B15 🤝 P3 – Dárkové poukazy (ideální na Vánoce) – stránka + jednoduchý PDF poukaz. – PDF poukaz hotov 2026-11-13, stránka viz E15
+- [x] B15 🤝 P3 – Dárkové poukazy (ideální na Vánoce) – stránka + jednoduchý PDF poukaz. – PDF poukaz hotov 2026-11-13, stránka (29. 11. 2026) viz E15
 
 ## C · Právní minimum (ověřit s účetní / právníkem – Claude není právník)
 
@@ -101,7 +101,7 @@ Pracovní seznam úkolů pro web **vandrnactyrech.cz**. Procházíme ho postupn�
 - [ ] E12 🤖 P3 – „Kam vyrazíte“: fotky a odkazy na trasy/kempy v Mapy.cz.
 - [ ] E13 🤝 P3 – Nabídka zimního vanlife / mimosezóny (topení to umožňuje).
 - [ ] E14 🤝 P3 – Nabídka pro firmy / partu (7 míst k jízdě) – výjezdy, teambuildingy.
-- [ ] E15 🤖 P3 – Stránka dárkového poukazu (navazuje na B15).
+- [x] E15 🤖 P3 – Stránka dárkového poukazu (navazuje na B15). (29. 11. 2026) – `/darkovy-poukaz/` ve 4 jazycích, odkaz v menu a patičce, objednávkový formulář (Netlify `poptavka`, vůz = „Dárkový poukaz“). Cena 2 290 Kč/noc vč. úklidu, min. 2 noci, platnost 12 měsíců (schválil Michael; ceník B01 ještě sladit s taťkou). Cena je v `GIFT_PRICE` v `src/app.html`.
 
 ## F · Design a fotky
 

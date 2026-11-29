@@ -92,10 +92,10 @@ Pracovní seznam úkolů pro web **vandrnactyrech.cz**. Procházíme ho postupn�
 - [ ] E03 🤝 P2 – Recenze: po prvních zákaznících sbírat Google recenze a citovat je na webu.
 - [ ] E04 🙋 P3 – Fotky z výletů / ukázky z Instagramu.
 - [ ] E05 🙋 P2 – Video prohlídka dodávky (30–60 s) – web + Instagram.
-- [ ] E06 🙋 P2 – Home office: je ve voze zásuvka 230 V / USB? Mobilní internet / hotspot? → podle toho doplnit argument na web.
+- [x] E06 🙋 P2 – Home office: je ve voze zásuvka 230 V / USB? Mobilní internet / hotspot? → podle toho doplnit argument na web. ✅ 29. 11. 2026: měnič 230 V, 2 zásuvky + USB pod linkou (baterie dobíjená solárem) doplněno do výbavy. Mobilní internet zatím neznámý.
 - [x] E07 🙋 P1 – Změřit postele (délka × šířka) → odstranit text „přesné rozměry zatím nejsou změřené“. ✅ 29. 11. 2026: horní 155 × 70, prostřední 180 × 70, velká 120 × 200 (složená 60 × 200); fotka s kótami v sekci Spaní, texty ve 4 jazycích opraveny.
 - [ ] E08 🙋 P2 – Technika obytné části: kapacita baterie, výkon soláru, nádrž na vodu (litry), typ ledničky, spotřeba topení.
-- [ ] E09 🙋 P2 – Podrobný seznam výbavy (nádobí, lůžkoviny/spacáky ano/ne, ručníky, kempingový stůl a židle?).
+- [ ] E09 🙋 P2 – Podrobný seznam výbavy (nádobí, lůžkoviny/spacáky ano/ne, ručníky, kempingový stůl a židle?). ⏳ 29. 11. 2026: doplněna voda (kanystr ~50 l do kohoutku) a nádobí pro 4 (plast). Chybí: lůžkoviny/spacáky, ručníky, stůl a židle.
 - [ ] E10 🙋 P3 – Lůžkoviny / spacáky jako placený doplněk?
 - [ ] E11 🤝 P2 – Doplnit časté dotazy: zima, kempy vs. volné stání (pravidla ČR/SK/DE/AT), kde nechat vlastní auto během pronájmu, jak se platí, záloha.
 - [ ] E12 🤖 P3 – „Kam vyrazíte“: fotky a odkazy na trasy/kempy v Mapy.cz.

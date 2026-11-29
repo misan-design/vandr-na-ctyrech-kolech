@@ -306,6 +306,11 @@ nav.main a{min-height:44px;display:inline-flex;align-items:center}
 .sleep{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(16px,2.5vw,24px)}
 .sleep-c{background:var(--surface);border:1px solid var(--line);border-top:4px solid var(--forest);border-radius:var(--r);padding:clamp(20px,3vw,28px);display:grid;gap:10px;align-content:start}
 .sleep-c h3{font-size:1.35rem;text-transform:uppercase}
+.sleep-fig{margin:0 0 clamp(16px,2.5vw,24px);max-width:520px;border-radius:var(--r);overflow:hidden;background:var(--surface-2)}
+.sleep-fig svg{display:block;width:100%;height:auto}
+.sleep-fig .k{stroke:#fff;stroke-width:3.5;fill:none;filter:drop-shadow(0 0 2px rgba(0,0,0,.9))}
+.sleep-fig text{fill:#fff;font-family:var(--f-display);font-size:34px;font-weight:600;text-anchor:middle;paint-order:stroke;stroke:rgba(0,0,0,.65);stroke-width:6px;stroke-linejoin:round}
+.sleep-fig text.s{font-size:26px}
 .sleep-c p,.aud-c p{color:var(--muted)}
 .aud-c h4{margin:0;font-family:var(--f-display);font-size:1.3rem;text-transform:uppercase}
 .spec-wrap{overflow-x:auto;max-width:100%}
@@ -473,22 +478,24 @@ const VEHICLES = [{
   ],
   sleeping: [
     [{cs:"Dvě pevná lůžka",en:"Two fixed berths",sk:"Dve pevné lôžka",de:"Zwei feste Betten"},
-     {cs:"Napříč autem jsou dvě stálá lůžka dlouhá přibližně 170 cm. Jejich vhodnost závisí na výšce cestujících.",
-      en:"Two permanent berths run across the van, each approx. 170 cm long. Whether they suit you depends on your height.",
-      sk:"Naprieč autom sú dve stále lôžka, každé dlhé približne 170 cm. Ich vhodnosť závisí od výšky cestujúcich.",
-      de:"Quer im Fahrzeug liegen zwei feste Betten mit je ca. 170 cm Länge. Ob sie passen, hängt von Ihrer Körpergröße ab."}],
+     {cs:"Napříč autem jsou nad sebou dvě stálá lůžka: prostřední 180 × 70 cm a horní 155 × 70 cm. Jejich vhodnost závisí na výšce cestujících.",
+      en:"Two permanent berths run across the van, one above the other: the middle one is 180 × 70 cm, the top one 155 × 70 cm. Whether they suit you depends on your height.",
+      sk:"Naprieč autom sú nad sebou dve stále lôžka: stredné 180 × 70 cm a horné 155 × 70 cm. Ich vhodnosť závisí od výšky cestujúcich.",
+      de:"Quer im Fahrzeug liegen übereinander zwei feste Betten: das mittlere mit 180 × 70 cm, das obere mit 155 × 70 cm. Ob sie passen, hängt von Ihrer Körpergröße ab."}],
     [{cs:"Skládací manželská postel",en:"Fold-out double bed",sk:"Skladacia manželská posteľ",de:"Ausklappbares Doppelbett"},
-     {cs:"Podélně v autě lze rozložit manželskou postel dlouhou přibližně 200 cm. Po rozložení zabírá prostor před kuchyňskou linkou.",
-      en:"A double bed approx. 200 cm long folds out lengthwise. When unfolded, it takes up the space in front of the kitchenette.",
-      sk:"Pozdĺžne v aute sa dá rozložiť manželská posteľ dlhá približne 200 cm. Po rozložení zaberá priestor pred kuchynskou linkou.",
-      de:"In Längsrichtung lässt sich ein ca. 200 cm langes Doppelbett ausklappen. Aufgeklappt nimmt es den Platz vor der Küchenzeile ein."}],
+     {cs:"Podélně v autě lze rozložit manželskou postel 120 × 200 cm (složená má 60 × 200 cm). Po rozložení zabírá prostor před kuchyňskou linkou.",
+      en:"A 120 × 200 cm double bed folds out lengthwise (60 × 200 cm when folded). When unfolded, it takes up the space in front of the kitchenette.",
+      sk:"Pozdĺžne v aute sa dá rozložiť manželská posteľ 120 × 200 cm (zložená má 60 × 200 cm). Po rozložení zaberá priestor pred kuchynskou linkou.",
+      de:"In Längsrichtung lässt sich ein Doppelbett mit 120 × 200 cm ausklappen (eingeklappt 60 × 200 cm). Aufgeklappt nimmt es den Platz vor der Küchenzeile ein."}],
     [{cs:"Denní a noční uspořádání",en:"Day and night layout",sk:"Denné a nočné usporiadanie",de:"Tag und Nacht"},
      {cs:"Všechna lůžka můžete používat současně. Složením manželské postele během dne získáte zpět prostor před kuchyňskou linkou.",
       en:"All berths can be used at the same time. Fold the double bed away during the day to free up the space in front of the kitchenette.",
       sk:"Všetky lôžka môžete používať súčasne. Zložením manželskej postele počas dňa získate späť priestor pred kuchynskou linkou.",
       de:"Alle Betten können gleichzeitig genutzt werden. Klappen Sie das Doppelbett tagsüber ein, haben Sie den Platz vor der Küchenzeile wieder frei."}],
   ],
-  sleepNote: {cs:"Uvedené délky jsou přibližné, přesné rozměry zatím nejsou změřené.", en:"Lengths are approximate; exact dimensions have not been measured yet.", sk:"Uvedené dĺžky sú približné, presné rozmery zatiaľ nie sú zmerané.", de:"Die Längen sind ungefähre Angaben, genaue Maße liegen noch nicht vor."},
+  sleepFig: {src:"/img/obytna-dodavka-interier-postele.jpg",
+    alt:{cs:"Rozměry postelí: horní 155 × 70 cm, prostřední 180 × 70 cm, velká rozkládací 120 × 200 cm (složená 60 × 200 cm)",en:"Bed sizes: top 155 × 70 cm, middle 180 × 70 cm, large fold-out 120 × 200 cm (folded 60 × 200 cm)",sk:"Rozmery postelí: horná 155 × 70 cm, stredná 180 × 70 cm, veľká rozkladacia 120 × 200 cm (zložená 60 × 200 cm)",de:"Bettmaße: oben 155 × 70 cm, Mitte 180 × 70 cm, großes Klappbett 120 × 200 cm (eingeklappt 60 × 200 cm)"},
+    folded:{cs:"(složená 60)",en:"(folded 60)",sk:"(zložená 60)",de:"(eingeklappt 60)"}},
   audience: [
     ["two",{cs:"Ve dvou",en:"For two",sk:"Vo dvojici",de:"Zu zweit"},
      {cs:"Nejpohodlnější varianta. Zadní sedačky můžeme na přání vyndat a nechat u nás, takže máte uvnitř víc místa. Vepředu jsou tři sedačky.",
@@ -501,10 +508,10 @@ const VEHICLES = [{
       sk:"Dospelí na skladacej manželskej posteli, deti na pevných lôžkach naprieč autom. Zadné sedadlá zostanú vo vozidle, aby bolo kde sedieť počas jazdy.",
       de:"Die Erwachsenen schlafen im ausklappbaren Doppelbett, die Kinder in den festen Querbetten. Die Rücksitze bleiben drin, damit alle einen Sitzplatz haben."}],
     ["party",{cs:"Parta",en:"Group of friends",sk:"Partia",de:"Freundesgruppe"},
-     {cs:"Ve voze se vyspí až čtyři. Pevná lůžka mají přibližně 170 cm. V létě si můžete přibalit stan – vlastní, nebo náš stan pro dva za příplatek.",
-      en:"Up to four people can sleep in the van. The fixed berths are approx. 170 cm long. In summer you can bring a tent – your own, or rent our two-person tent for an extra charge.",
-      sk:"Vo vozidle sa vyspia až štyria. Pevné lôžka majú približne 170 cm. V lete si môžete pribaliť stan – vlastný, alebo náš stan pre dvoch za príplatok.",
-      de:"Im Fahrzeug schlafen bis zu vier Personen. Die festen Betten sind ca. 170 cm lang. Im Sommer können Sie ein Zelt mitnehmen – Ihr eigenes oder gegen Aufpreis unser Zweipersonenzelt."}],
+     {cs:"Ve voze se vyspí až čtyři. Pevná lůžka mají 180 a 155 cm. V létě si můžete přibalit stan – vlastní, nebo náš stan pro dva za příplatek.",
+      en:"Up to four people can sleep in the van. The fixed berths are 180 and 155 cm long. In summer you can bring a tent – your own, or rent our two-person tent for an extra charge.",
+      sk:"Vo vozidle sa vyspia až štyria. Pevné lôžka majú 180 a 155 cm. V lete si môžete pribaliť stan – vlastný, alebo náš stan pre dvoch za príplatok.",
+      de:"Im Fahrzeug schlafen bis zu vier Personen. Die festen Betten sind 180 und 155 cm lang. Im Sommer können Sie ein Zelt mitnehmen – Ihr eigenes oder gegen Aufpreis unser Zweipersonenzelt."}],
   ],
   specs: [
     [{cs:"Vůz",en:"Vehicle",sk:"Vozidlo",de:"Fahrzeug"},{cs:"Ford Transit, vysoká střecha, dlouhá verze",en:"Ford Transit, high roof, long wheelbase",sk:"Ford Transit, vysoká strecha, dlhá verzia",de:"Ford Transit, Hochdach, lange Version"}],
@@ -515,7 +522,7 @@ const VEHICLES = [{
     [{cs:"Převodovka",en:"Gearbox",sk:"Prevodovka",de:"Getriebe"},{cs:"manuální",en:"manual",sk:"manuálna",de:"Schaltgetriebe"}],
     [{cs:"Místa k jízdě",en:"Seats",sk:"Miesta na jazdu",de:"Sitzplätze"},{cs:"7 (vepředu 3, vzadu lavice)",en:"7 (3 in front, rear bench)",sk:"7 (vpredu 3, vzadu lavica)",de:"7 (vorne 3, hinten Sitzbank)"}],
     [{cs:"Zadní sedačky",en:"Rear seats",sk:"Zadné sedadlá",de:"Rücksitze"},{cs:"na přání je vyndáme a necháme u nás; pak jedou 3 osoby",en:"can be removed on request and kept by us; then 3 people travel",sk:"na želanie ich vyberieme a necháme u nás; potom cestujú 3 osoby",de:"auf Wunsch ausgebaut und bei uns gelagert; dann fahren 3 Personen mit"}],
-    [{cs:"Místa na spaní",en:"Berths",sk:"Miesta na spanie",de:"Schlafplätze"},{cs:"4 – 2 pevná lůžka (přibližně 170 cm) a skládací manželská postel (přibližně 200 cm)",en:"4 – 2 fixed berths (approx. 170 cm) and a fold-out double bed (approx. 200 cm)",sk:"4 – 2 pevné lôžka (približne 170 cm) a skladacia manželská posteľ (približne 200 cm)",de:"4 – 2 feste Betten (ca. 170 cm) und ein ausklappbares Doppelbett (ca. 200 cm)"}],
+    [{cs:"Místa na spaní",en:"Berths",sk:"Miesta na spanie",de:"Schlafplätze"},{cs:"4 – 2 pevná lůžka (180 × 70 a 155 × 70 cm) a skládací manželská postel (120 × 200 cm)",en:"4 – 2 fixed berths (180 × 70 and 155 × 70 cm) and a fold-out double bed (120 × 200 cm)",sk:"4 – 2 pevné lôžka (180 × 70 a 155 × 70 cm) a skladacia manželská posteľ (120 × 200 cm)",de:"4 – 2 feste Betten (180 × 70 und 155 × 70 cm) und ein ausklappbares Doppelbett (120 × 200 cm)"}],
     [{cs:"Celková hmotnost",en:"Gross weight",sk:"Celková hmotnosť",de:"Zulässiges Gesamtgewicht"},{cs:"3 500 kg – stačí řidičák skupiny B",en:"3,500 kg – a standard category B licence is enough",sk:"3 500 kg – stačí vodičák skupiny B",de:"3.500 kg – Führerschein Klasse B genügt"}],
     [{cs:"Tažné zařízení",en:"Tow bar",sk:"Ťažné zariadenie",de:"Anhängerkupplung"},{cs:"ano, bržděný přívěs do 2 150 kg",en:"yes, braked trailer up to 2,150 kg",sk:"áno, brzdený príves do 2 150 kg",de:"ja, gebremster Anhänger bis 2.150 kg"}],
   ],
@@ -545,10 +552,10 @@ const VEHICLES = [{
     [{cs:"Jaký řidičský průkaz potřebuji?",en:"What driving licence do I need?",sk:"Aký vodičský preukaz potrebujem?",de:"Welchen Führerschein brauche ich?"},
      {cs:"Stačí skupina B. Vůz má celkovou hmotnost 3 500 kg.",en:"A standard category B licence is enough. The van's gross weight is 3,500 kg.",sk:"Stačí skupina B. Vozidlo má celkovú hmotnosť 3 500 kg.",de:"Klasse B genügt. Das zulässige Gesamtgewicht beträgt 3.500 kg."}],
     [{cs:"Kolik lidí se ve voze vyspí?",en:"How many people can sleep in the van?",sk:"Koľko ľudí sa vo vozidle vyspí?",de:"Wie viele Personen können im Fahrzeug schlafen?"},
-     {cs:"Až čtyři. Napříč autem jsou dvě pevná lůžka dlouhá přibližně 170 cm a podélně lze rozložit manželskou postel dlouhou přibližně 200 cm. Všechna lůžka můžete používat současně.",
-      en:"Up to four. Two fixed berths (approx. 170 cm) run across the van, and a double bed (approx. 200 cm) folds out lengthwise. All berths can be used at the same time.",
-      sk:"Až štyria. Naprieč autom sú dve pevné lôžka dlhé približne 170 cm a pozdĺžne sa dá rozložiť manželská posteľ dlhá približne 200 cm. Všetky lôžka môžete používať súčasne.",
-      de:"Bis zu vier. Quer liegen zwei feste Betten (ca. 170 cm), in Längsrichtung lässt sich ein Doppelbett (ca. 200 cm) ausklappen. Alle Betten können gleichzeitig genutzt werden."}],
+     {cs:"Až čtyři. Napříč autem jsou dvě pevná lůžka (180 a 155 cm) a podélně lze rozložit manželskou postel 120 × 200 cm. Všechna lůžka můžete používat současně.",
+      en:"Up to four. Two fixed berths (180 and 155 cm) run across the van, and a 120 × 200 cm double bed folds out lengthwise. All berths can be used at the same time.",
+      sk:"Až štyria. Naprieč autom sú dve pevné lôžka (180 a 155 cm) a pozdĺžne sa dá rozložiť manželská posteľ 120 × 200 cm. Všetky lôžka môžete používať súčasne.",
+      de:"Bis zu vier. Quer liegen zwei feste Betten (180 und 155 cm), in Längsrichtung lässt sich ein Doppelbett (120 × 200 cm) ausklappen. Alle Betten können gleichzeitig genutzt werden."}],
     [{cs:"Kolik lidí může jet?",en:"How many people can travel?",sk:"Koľko ľudí môže cestovať?",de:"Wie viele Personen können mitfahren?"},
      {cs:"Sedm: tři vepředu a čtyři na zadní lavici. Když zadní sedačky vyndáme, jedou tři.",en:"Seven: three in front and four on the rear bench. If we remove the rear seats, three people can travel.",sk:"Sedem: traja vpredu a štyria na zadnej lavici. Keď zadné sedadlá vyberieme, cestujú traja.",de:"Sieben: drei vorne und vier auf der Rückbank. Ohne Rücksitze fahren drei Personen mit."}],
     [{cs:"Můžete vyndat zadní sedačky?",en:"Can you remove the rear seats?",sk:"Môžete vybrať zadné sedadlá?",de:"Können Sie die Rücksitze ausbauen?"},
@@ -557,10 +564,10 @@ const VEHICLES = [{
       sk:"Áno, na želanie. Zadnú lavicu vyberieme a necháme u nás, vnútri je potom viac miesta. Cestovať však môžu len traja ľudia na predných sedadlách. Dohodnite sa s nami vopred, ideálne už v dopyte.",
       de:"Ja, auf Wunsch. Wir bauen die Rückbank aus und lagern sie bei uns – so haben Sie mehr Platz. Dann können nur drei Personen auf den Vordersitzen mitfahren. Bitte sagen Sie uns vorher Bescheid, am besten schon in Ihrer Anfrage."}],
     [{cs:"Jedeme ve čtyřech dospělých. Vejdeme se?",en:"We are four adults. Will we fit?",sk:"Ideme štyria dospelí. Zmestíme sa?",de:"Wir sind vier Erwachsene. Passen wir hinein?"},
-     {cs:"Spát můžete všichni ve voze, lůžka jdou použít současně. Pevná lůžka mají přibližně 170 cm, takže záleží na vaší výšce. V létě si můžete přibalit stan – vlastní, nebo náš stan pro dva za příplatek. Při jízdě ve čtyřech musí zadní sedačky zůstat ve voze.",
-      en:"Yes, all four of you can sleep in the van – the berths can be used at the same time. The fixed berths are approx. 170 cm long, so it depends on your height. In summer you can bring a tent – your own, or our two-person tent for an extra charge. With four people on board, the rear seats must stay in.",
-      sk:"Spať môžete všetci vo vozidle, lôžka sa dajú používať súčasne. Pevné lôžka majú približne 170 cm, takže záleží od vašej výšky. V lete si môžete pribaliť stan – vlastný, alebo náš stan pre dvoch za príplatok. Pri jazde vo štyroch musia zadné sedadlá zostať vo vozidle.",
-      de:"Ja, alle vier können im Fahrzeug schlafen, die Betten lassen sich gleichzeitig nutzen. Die festen Betten sind ca. 170 cm lang – es kommt also auf Ihre Körpergröße an. Im Sommer können Sie ein Zelt mitnehmen – Ihr eigenes oder gegen Aufpreis unser Zweipersonenzelt. Zu viert müssen die Rücksitze eingebaut bleiben."}],
+     {cs:"Spát můžete všichni ve voze, lůžka jdou použít současně. Pevná lůžka mají 180 a 155 cm, takže záleží na vaší výšce. V létě si můžete přibalit stan – vlastní, nebo náš stan pro dva za příplatek. Při jízdě ve čtyřech musí zadní sedačky zůstat ve voze.",
+      en:"Yes, all four of you can sleep in the van – the berths can be used at the same time. The fixed berths are 180 and 155 cm long, so it depends on your height. In summer you can bring a tent – your own, or our two-person tent for an extra charge. With four people on board, the rear seats must stay in.",
+      sk:"Spať môžete všetci vo vozidle, lôžka sa dajú používať súčasne. Pevné lôžka majú 180 a 155 cm, takže záleží od vašej výšky. V lete si môžete pribaliť stan – vlastný, alebo náš stan pre dvoch za príplatok. Pri jazde vo štyroch musia zadné sedadlá zostať vo vozidle.",
+      de:"Ja, alle vier können im Fahrzeug schlafen, die Betten lassen sich gleichzeitig nutzen. Die festen Betten sind 180 und 155 cm lang – es kommt also auf Ihre Körpergröße an. Im Sommer können Sie ein Zelt mitnehmen – Ihr eigenes oder gegen Aufpreis unser Zweipersonenzelt. Zu viert müssen die Rücksitze eingebaut bleiben."}],
     [{cs:"Dá se ve voze vařit?",en:"Can I cook in the van?",sk:"Dá sa vo vozidle variť?",de:"Kann man im Fahrzeug kochen?"},
      {cs:"Ano. Kuchyňka má dřez, vařič, plynové kartuše, ledničku a základní nádobí: talíře, misky, příbory, hrnec, pánev a hrnky.",en:"Yes. The kitchenette has a sink, stove, gas cartridges, a fridge and basic cookware: plates, bowls, cutlery, a pot, a pan and mugs.",sk:"Áno. Kuchynka má drez, varič, plynové kartuše, chladničku a základný riad: taniere, misky, príbory, hrniec, panvicu a hrnčeky.",de:"Ja. Die Küchenzeile hat Spüle, Kocher, Gaskartuschen, Kühlschrank und Grundausstattung: Teller, Schüsseln, Besteck, Topf, Pfanne und Tassen."}],
     [{cs:"Je ve voze záchod a sprcha?",en:"Is there a toilet and shower?",sk:"Je vo vozidle záchod a sprcha?",de:"Gibt es Toilette und Dusche?"},
@@ -887,6 +894,9 @@ const mark = (c) => '<span class="mark" style="--c:var(--trail-'+c+')"><i></i><i
 const BADGES = { two:{cls:"b-two", ic:"heart"}, family:{cls:"b-family", ic:"family"}, party:{cls:"b-party", ic:"tent"} };
 const badge = k => { const b=BADGES[k]; return '<span class="badge '+b.cls+'">'+icon(b.ic)+esc(t("badge_"+k))+'</span>'; };
 const faqHtml = list => '<div class="faq">'+list.map(q=>'<details><summary>'+esc(L(q[0]))+'</summary><p>'+esc(L(q[1]))+'</p></details>').join("")+'</div>';
+function sleepFigHtml(f){ if(!f) return ""; return '<figure class="sleep-fig"><svg viewBox="220 430 700 560" role="img" aria-label="'+esc(L(f.alt))+'"><image href="'+f.src+'" x="0" y="0" width="1050" height="1400"/>'+
+  '<path class="k" d="M436 556H688M436 544V568M688 544V568M430 700H752M430 688V712M752 688V712M488 798H728M488 786V810M728 786V810M482 804L468 975M470 804H494M456 975H480"/>'+
+  '<text x="562" y="596">155 × 70 cm</text><text x="591" y="738">180 × 70 cm</text><text x="608" y="838">120 × 200 cm</text><text class="s" x="608" y="868">'+esc(L(f.folded))+'</text></svg></figure>'; }
 const askPill = () => ' <span class="pill">'+esc(t("on_request"))+'</span>';
 function extrasHtml(v){ return '<ul class="equip">'+(v.extras||[]).map(x=>'<li><span class="ic">'+icon(x.icon)+'</span><div><b>'+esc(L(x.name))+'</b>'+(x.ask?askPill():'')+'<small>'+esc(L(x.note))+'</small></div></li>').join("")+'</ul><p class="price" style="font-size:1.1rem">'+esc(t("extra_price"))+'</p>'; }
 function extrasChecks(vid){ const v=VEHICLES.find(x=>x.id===vid)||VEHICLES[0]; const pre=(prefill&&prefill.extras)||[]; return (v.extras||[]).map(x=>'<label class="chk"><input type="checkbox" id="x-'+x.id+'" value="'+x.id+'"'+(pre.includes(x.id)?' checked':'')+'> '+esc(L(x.name))+(x.ask?askPill():'')+'</label>').join(""); }
@@ -1060,8 +1070,8 @@ function vehicleDetail(v){
       '</div></div>'+
     '<div id="terminy" class="vblock"><h2 class="vh2">'+esc(t("van_cal_title"))+'</h2>'+calHtml(v.id,false)+'</div>'+
     '<div id="spani" class="vblock"><h2 class="vh2">'+esc(t("van_sleep"))+'</h2>'+
-      '<div class="sleep">'+v.sleeping.map(s=>'<div class="sleep-c"><h3>'+esc(L(s[0]))+'</h3><p>'+esc(L(s[1]))+'</p></div>').join("")+'</div>'+
-      '<p class="fine">'+esc(L(v.sleepNote))+'</p>'+
+      sleepFigHtml(v.sleepFig)+'<div class="sleep">'+v.sleeping.map(s=>'<div class="sleep-c"><h3>'+esc(L(s[0]))+'</h3><p>'+esc(L(s[1]))+'</p></div>').join("")+'</div>'+
+      (v.sleepNote?'<p class="fine">'+esc(L(v.sleepNote))+'</p>':'')+
       '<h3 class="vh3">'+esc(t("van_who"))+'</h3>'+
       '<div class="aud">'+v.audience.map(a=>'<div class="aud-c">'+badge(a[0])+'<h4>'+esc(L(a[1]))+'</h4><p>'+esc(L(a[2]))+'</p></div>').join("")+'</div></div>'+
     '<div id="vybaveni" class="vblock"><h2 class="vh2">'+esc(t("van_equip"))+'</h2><ul class="equip">'+

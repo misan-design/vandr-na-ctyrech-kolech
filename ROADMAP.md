@@ -93,7 +93,7 @@ Pracovní seznam úkolů pro web **vandrnactyrech.cz**. Procházíme ho postupn�
 - [ ] E04 🙋 P3 – Fotky z výletů / ukázky z Instagramu.
 - [ ] E05 🙋 P2 – Video prohlídka dodávky (30–60 s) – web + Instagram.
 - [ ] E06 🙋 P2 – Home office: je ve voze zásuvka 230 V / USB? Mobilní internet / hotspot? → podle toho doplnit argument na web.
-- [ ] E07 🙋 P1 – Změřit postele (délka × šířka) → odstranit text „přesné rozměry zatím nejsou změřené“.
+- [x] E07 🙋 P1 – Změřit postele (délka × šířka) → odstranit text „přesné rozměry zatím nejsou změřené“. ✅ 29. 11. 2026: horní 155 × 70, prostřední 180 × 70, velká 120 × 200 (složená 60 × 200); fotka s kótami v sekci Spaní, texty ve 4 jazycích opraveny.
 - [ ] E08 🙋 P2 – Technika obytné části: kapacita baterie, výkon soláru, nádrž na vodu (litry), typ ledničky, spotřeba topení.
 - [ ] E09 🙋 P2 – Podrobný seznam výbavy (nádobí, lůžkoviny/spacáky ano/ne, ručníky, kempingový stůl a židle?).
 - [ ] E10 🙋 P3 – Lůžkoviny / spacáky jako placený doplněk?

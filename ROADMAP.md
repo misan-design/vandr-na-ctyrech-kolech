@@ -80,7 +80,7 @@ Pracovní seznam úkolů pro web **vandrnactyrech.cz**. Procházíme ho postupn�
 - [ ] D08 🙋 P1 – Google firemní profil: po ověření doplnit fotky a odkaz na web, přidávat příspěvky.
 - [~] D09 🙋 P2 – Zápis na **Firmy.cz** (Seznam – v Česku důležité) a kontrola na Mapy.cz. – 17. 11. 2026 podklady hotové; IČO 27807436 (CADservis, s.r.o.), adresa Technologická 377/8; přidat nový profil přes účet, který spravuje CADservis.
 - [~] D10 🙋 P2 – Seznam Webmaster – přidat web (vyhledávání Seznam.cz). – 29. 11. 2026 ověřovací meta tag `seznam-wmt` vložen do `src/app.html`; po nasazení Michael klikne na Ověřit.
-- [ ] D11 🙋 P3 – Bing Webmaster Tools (import ze Search Console, 2 minuty).
+- [-] D11 – ~~Bing Webmaster Tools~~ – **zrušeno (29. 11. 2026):** Michael nechce, nebudeme dělat.
 - [ ] D12 🤝 P3 – Články/tipy (např. „Víkend v Beskydech s obytňákem“, „Kde legálně přespat v ČR“) – přivádějí lidi z vyhledávání.
 - [x] D13 🤖 P2 – Obrázek pro sdílení 1200 × 630 s logem (náhled na WhatsAppu/Facebooku). (10. 11. 2026)
 - [x] D14 🤖 P3 – Popisné názvy souborů fotek a alt texty s klíčovými slovy. ✅ 2026-11-13
